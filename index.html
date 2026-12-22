@@ -310,8 +310,11 @@ $('runnerHot').addEventListener('click', function(e){
 $('stage').addEventListener('click', function(){
   if ($('theme').paused){ startMusic(); say('The Forge theme.', 1800); }
 });
-$('musicBtn').addEventListener('click', function(){
-  if ($('theme').paused) startMusic(); else stopMusic();
+$('musicBtn').addEventListener('click', function(e){
+  e.stopPropagation();
+  var t = $('theme');
+  if (t.paused){ startMusic(); }
+  else { t.pause(); setMusicUI(false); say('Theme resting.', 1800); }
 });
 $('theme').addEventListener('pause', function(){ setMusicUI(false); });
 $('theme').addEventListener('play', function(){ setMusicUI(true); });
